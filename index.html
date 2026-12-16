@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FCRS - Camera Test</title>
+
+    <style>
+        body {
+            background: #202124;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        video {
+            width: 640px;
+            height: 480px;
+            border: 3px solid #00ff99;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            margin: 15px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>FCRS - Camera Test</h1>
+
+    <video id="camera" autoplay playsinline></video>
+
+    <br>
+
+    <button onclick="startCamera()">Start Camera</button>
+    <button onclick="stopCamera()">Stop Camera</button>
+
+    <script>
+
+        const video = document.getElementById("camera");
+        let stream;
+
+        async function startCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: true
+                });
+
+                video.srcObject = stream;
+
+            } catch (error) {
+                alert("Camera access failed: " + error.message);
+            }
+        }
+
+        function stopCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+            }
+        }
+
+    </script>
+
+</body>
+</html>
