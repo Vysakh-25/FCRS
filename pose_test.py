@@ -26,3 +26,19 @@ while True:
     mp_image = mp.Image(image_format= mp.ImageFormat.SRGB, data= rgb_frame)
     timestamp_ms = time.monotonic_ns() // 1_000_000
     result = detector.detect_for_video(mp_image,timestamp_ms)
+
+    if result.pose_landmarks:
+        h,w,_ = frame.shape
+
+        for landmark in result.pose_landmarks[0]:
+            x = int(landmark.x * w)
+            y = int(landmark.y * h)
+            cv2.circle(frame,(x,y),5,(0,255,0),-1)
+
+    cv2.imshow("FCRS - Pose Detection", frame)
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+cap.release()
+detector.close()
+cv2.destroyAllWindows()
